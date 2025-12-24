@@ -1,12 +1,4 @@
 Rails.application.routes.draw do
-  get "replies/create"
-  get "replies/edit"
-  get "replies/update"
-  get "replies/destroy"
-  get "messages/create"
-  get "memberships/index"
-  get "memberships/update"
-  get "memberships/destroy"
 
   resources :workspaces do
     collection do

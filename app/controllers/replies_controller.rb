@@ -5,6 +5,7 @@ class RepliesController < ApplicationController
 
   before_action :authenticate_user!
   before_action :set_workspace
+  before_action :authorize_workspace_member!
   before_action :set_channel
   before_action :set_message
   before_action :set_reply, only: [ :show ]

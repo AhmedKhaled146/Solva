@@ -72,7 +72,7 @@
                 <div class="flex-1">
                   <div class="flex items-center space-x-2">
                     <input type="text"
-                           value="<%= "http://localhost:3000/workspaces/#{@workspace.invited_token}" %>"
+                           value="<%= join_workspace_url(@workspace.invited_token) %>"
                            class="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm bg-gray-50"
                            readonly>
                   </div>

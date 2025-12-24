@@ -38,12 +38,4 @@ module ChannelAuthorization
       redirect_to: workspace_channels_path(@workspace)
     )
   end
-
-  def user_visible_channels
-    if current_user_is_owner? || current_user_is_admin?
-      @workspace.channels
-    else
-      @workspace.channels.where(privacy: "public")
-    end
-  end
 end

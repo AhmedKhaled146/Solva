@@ -7,7 +7,7 @@ It allows users to create workspaces, organize conversations into channels, send
 1. Clone the repository
 
 ```bash
-   git clone https://github.com/your-username/solva.git
+   git clone https://github.com/AhmedKhaled146/Solva.git
    cd solva
 ```
 

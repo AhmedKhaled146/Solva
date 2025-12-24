@@ -11,7 +11,7 @@ class WorkspacesController < ApplicationController
   end
 
   def show
-    @channels = user_visible_channels
+    @channels = Channels::VisibleChannelsQuery.new(@workspace, current_user).call
     @memberships = @workspace.memberships.includes(:user).limit(10)
   end
 
@@ -131,13 +131,5 @@ class WorkspacesController < ApplicationController
 
   def workspace_params
     params.require(:workspace).permit(:name)
-  end
-
-  def user_visible_channels
-    if current_user_is_owner? || current_user_is_admin?
-      @workspace.channels
-    else
-      @workspace.channels.where(privacy: "public")
-    end
   end
 end

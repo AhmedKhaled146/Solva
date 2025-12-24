@@ -16,6 +16,7 @@ class ChannelsController < ApplicationController
 
   def show
     @messages = Messages::ChannelMessagesQuery.new(@channel).call
+    @memberships = @workspace.memberships.includes(:user).limit(10)
   end
 
   def new

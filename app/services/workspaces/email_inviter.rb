@@ -17,11 +17,19 @@ module Workspaces
 
     private
 
+    EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i
+
     def invalid_email?
       if @email.blank?
         @errors << "Email can't be blank"
         return true
       end
+
+      unless @email.match?(EMAIL_REGEX)
+        @errors << "Email format is invalid"
+        return true
+      end
+
       false
     end
 
